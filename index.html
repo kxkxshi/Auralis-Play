@@ -263,7 +263,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-primary-container/90 backdrop-blur-md text-on-primary-container border border-outline-variant">
             <!-- COMPONENT: badge-dot -->
             <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Latest release available" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">v1.0 • Android APK</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">v<span data-app-version>1.0</span> • Android APK</span>
           </span>
 
           <!-- COMPONENT: typography-display -->
@@ -290,7 +290,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">check_circle</span>
               <div class="flex flex-col">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Preparing auralis-v1.0.apk</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Preparing Auralis v<span data-app-version>1.0</span></span>
                 <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">49.5 MB • Android 8.0+ • Verified build</span>
               </div>
             </div>
@@ -466,13 +466,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Minimal Footer -->
     <footer class="relative z-10 w-full max-w-6xl mx-auto px-page-margin py-gutter-lg border-t border-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md text-on-surface-variant">
       <span class="font-label text-label-sm" data-design-text-token="label-sm">Crafted by Pradeep</span>
-      <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Auralis v1.0 • GNU GPL v3.0</span>
+      <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Auralis v<span data-app-version>1.0</span> • GNU GPL v3.0</span>
     </footer>
 
   </div>
 
   <script>
     (function () {
+      // Always the Auralis.apk attached to the newest GitHub Release.
+      const APK_URL = 'https://github.com/kxkxshi/Auralis/releases/latest/download/Auralis.apk';
+      const UPDATE_URL = 'https://raw.githubusercontent.com/kxkxshi/Auralis/main/update.json';
       const downloadBtn = document.getElementById('download-apk-btn');
       const downloadLabel = document.getElementById('download-btn-label');
       const downloadBanner = document.getElementById('download-status-banner');
@@ -484,8 +487,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         downloadBtn.addEventListener('click', function () {
           downloadBanner.classList.remove('hidden');
           downloadLabel.textContent = 'Downloading APK...';
+          window.location.href = APK_URL;
         });
       }
+
+      // Show the version that the app's update pop-up announces.
+      fetch(UPDATE_URL)
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (update) {
+          if (!update || !update.versionName) return;
+          document.querySelectorAll('[data-app-version]').forEach(function (el) {
+            el.textContent = update.versionName;
+          });
+        })
+        .catch(function () {});
 
       if (playToggleBtn && playToggleIcon && nowPlayingCard) {
         playToggleBtn.addEventListener('click', function () {
