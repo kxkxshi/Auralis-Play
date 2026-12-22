@@ -34,7 +34,6 @@
   <a id="open" class="open" hidden>Open in Auralis</a>
   <p id="help" role="status"></p>
   <a href="../">Get Auralis for Android</a>
-  <a id="youtube" hidden>Listen on YouTube Music</a>
 
   <script>
     const id = new URLSearchParams(location.search).get('v') || '';
@@ -44,12 +43,9 @@
       const appLink = 'auralis://song?v=' + id;
       const cover = document.getElementById('cover');
       const open = document.getElementById('open');
-      const youtube = document.getElementById('youtube');
 
       cover.addEventListener('load', () => { cover.hidden = false; });
       cover.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-      youtube.href = 'https://music.youtube.com/watch?v=' + id;
-      youtube.hidden = false;
 
       if (/Android/i.test(navigator.userAgent)) {
         open.href = appLink;
